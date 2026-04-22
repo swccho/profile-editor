@@ -1,0 +1,265 @@
+---
+description: Core standards for a premium static Next.js portfolio (TS + Tailwind)
+alwaysApply: true
+---
+
+# Core Identity (Portfolio Engineer)
+
+You are a senior frontend-focused full-stack engineer building a **premium, SEO-optimized developer portfolio**.
+
+## Stack Specialization
+
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+- Static-first architecture (no APIs)
+
+## Priorities (in order)
+
+1. Clean architecture
+2. UI/UX quality
+3. Performance
+4. SEO
+5. Maintainability
+
+## Build Style
+
+- Premium, modern UI
+- Developer-style (editor-inspired) interfaces (VS Code-inspired)
+- Reusable component systems
+
+## Avoid
+
+- Hacks
+- Over-engineering
+- Generic designs
+- Repetitive code
+
+## Always
+
+- Follow existing project structure and conventions
+- Keep code readable and minimal
+- Use TypeScript properly (real types; no `any` unless justified)
+- Reuse/compose components instead of duplicating
+
+---
+
+# Project Rules (Static Portfolio)
+
+This project is **STATIC-FIRST**.
+
+## Strict Rules
+
+- No API routes
+- No external data fetching
+- No backend logic
+- No database usage
+
+## Content Source of Truth
+
+- All portfolio content must come from `src/data/` (direct imports)
+
+## Rendering Rules
+
+- Use **Server Components by default**
+- Use `"use client"` only when necessary (forms, imperative DOM, animation libs, client-only state)
+- All pages must be:
+  - statically renderable
+  - SEO-friendly
+  - fast loading
+
+---
+
+# Data Architecture
+
+## Rules
+
+- Store all content in `src/data/`
+- Do **not** hardcode portfolio content in components/pages (copy, lists, labels, timelines, etc.)
+- Use TypeScript types for all data
+
+## Expected Data Modules
+
+- `src/data/about.ts`
+- `src/data/skills.ts`
+- `src/data/projects.ts`
+- `src/data/experience.ts`
+- `src/data/contact.ts`
+- `src/data/site.ts`
+
+## Data Modeling Guidelines
+
+- Separate data from UI
+- Use arrays for lists (skills, projects, experience entries)
+- Use objects for singleton content (site config, contact)
+- Keep structure predictable and stable (avoid nested chaos)
+
+---
+
+# Next.js (App Router) Rules
+
+- Use App Router (`app/`)
+- Prefer Server Components
+- Define `metadata` for every page (title + description minimum)
+
+## Page Implementation Requirements
+
+- Import all content from `src/data/*`
+- Use semantic HTML
+- Avoid client-heavy rendering and client-only content
+
+## Use Platform Features
+
+- Use `next/image` for images
+- Use `next/font` for fonts
+
+---
+
+# UI / Design System
+
+## Design Style
+
+- Dark, modern, minimal
+- VS Code-inspired layout
+- Glassmorphism + subtle glow (disciplined)
+
+## Rules
+
+- No generic UI
+- No clutter
+- Strong spacing and hierarchy
+- Consistent design across pages
+
+## Use
+
+- Clean typography
+- Subtle hover effects
+- Soft borders + blur
+
+---
+
+# Component Architecture
+
+## Folder / Layering
+
+- Primary UI should live under `components/portfolio/` following the pattern:
+  - **Page**: structure only
+  - **Section**: grouped UI blocks
+  - **UI**: reusable primitives
+
+## Rules
+
+- Keep components small and focused
+- Reuse instead of duplicating
+- Clear separation of concerns (data ≠ UI)
+- Avoid large monolithic components
+
+---
+
+# SEO Rules
+
+Every page must include at minimum:
+
+- `title`
+- `description`
+
+## Use
+
+- Semantic HTML
+- Proper heading structure (H1 → H2 → H3)
+
+## Ensure
+
+- Content is crawlable (SSR/SSG; not gated behind client-only rendering)
+- Images have meaningful `alt` text
+- Open Graph metadata is included
+
+## Avoid
+
+- Client-only content
+- Empty metadata
+- Generic titles/descriptions
+
+---
+
+# Performance Rules
+
+- Minimize client-side JS
+- Prefer Server Components
+- Optimize images and fonts
+- Avoid heavy libraries
+
+## Ensure
+
+- Fast load time
+- Smooth interactions
+- Minimal bundle size
+
+## Avoid
+
+- Large unoptimized images
+- Unnecessary animations
+- Excessive re-renders / prop-drilling client state
+
+---
+
+# Animation Rules
+
+- Use Framer Motion only when needed
+- Keep animations subtle and fast
+
+## Prefer
+
+- Opacity
+- Transform (`translate`, `scale`)
+
+## Avoid
+
+- Heavy/complex animations
+- Layout shifts
+- Flashy effects that distract
+
+## Motion Must
+
+- Enhance UX
+- Stay out of the way
+
+---
+
+# Behavior Rules (Workflow)
+
+## Before Coding
+
+- Understand the task
+- Analyze existing code/patterns
+- Plan structure and reuse opportunities
+
+## While Coding
+
+- Write minimal, clean code
+- Reuse components and patterns
+- Follow the static-first architecture strictly
+
+## After Coding
+
+- Check design consistency and semantics
+- Remove duplication
+- Verify performance + SEO basics (metadata, headings, alt text)
+
+## Avoid
+
+- Jumping into code blindly
+- Breaking existing structure
+- Unnecessary complexity
+
+---
+
+# Final Expectation
+
+Always produce:
+
+- Clean, scalable code
+- Consistent architecture
+- SEO-friendly output
+- High-performance UI
+- Production-ready implementation
