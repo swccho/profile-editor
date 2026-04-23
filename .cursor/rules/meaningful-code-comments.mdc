@@ -1,0 +1,65 @@
+---
+description: Enforce meaningful, WHY-focused comments; file headers for key files; data semantics; remove noise.
+alwaysApply: true
+---
+
+# Meaningful Code Comments
+
+All implemented code must meet project documentation standards (WHY over WHAT; minimal noise). Align with `.cursor/skills/code-commenting-standards/SKILL.md`.
+
+## Mandatory
+
+### 1. Top-level comments (key files only)
+
+Add a brief file header at the top of:
+
+- App Router `layout.tsx` and `page.tsx` files
+- Core reusable components (especially `src/components/**`)
+- Complex utilities (`src/lib/**` or non-trivial helpers)
+
+Header covers: **purpose**, **what it renders or controls** (one line), and **non-obvious constraints** (Server vs client boundary, static data source, performance contract).
+
+### 2. Complex logic
+
+If behavior is not obvious on a quick read, add a **concise** comment explaining **why** it exists (product rules, a11y/DOM intent, perf tradeoffs, edge cases). Do not narrate each line.
+
+### 3. Reusable components
+
+Document **purpose**, **responsibility**, and **props** only when names/types do not carry the meaning (side effects, required pairs, performance expectations).
+
+### 4. Data modules (`src/data/*`)
+
+At module top (or above non-obvious shapes): how consumers should use exports, and **field semantics** when names or encoded rules are unclear (sort order, slug policy, external URL rules). Types show shape; comments show meaning.
+
+## Prohibited
+
+- Obvious or redundant comments (restating JSX, setState, or prop names)
+- Stale or misleading comments (update or **delete** when code changes)
+- Long blocks that hurt scan-ability
+
+## Enforcement
+
+- Missing required documentation → treat implementation as **incomplete**
+- Noisy or useless comments → **remove** in the same pass as the change
+
+## Examples
+
+```tsx
+// BAD — restates the code
+// Render the projects grid
+return <ProjectsGrid items={items} />;
+
+// GOOD — intent / constraint
+// Grid uses CSS subgrid so card rows align across breakpoints without fixed heights.
+return <ProjectsGrid items={items} />;
+```
+
+```ts
+// BAD — duplicates the type
+// id: unique string for the project
+id: string;
+
+// GOOD — semantics types cannot express
+// slug: used in URLs; lowercase, no spaces (see site canonical base).
+slug: string;
+```
